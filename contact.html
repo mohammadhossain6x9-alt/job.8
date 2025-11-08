@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Naruto Fan Site</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-image: url(naruto\ web.png);
+      background-size:cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-position: center ;
+      color: #fff;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between; 
+      align-items: center;
+      background-color: #f76f00;
+      padding: 10px 30px;
+      position: relative;
+      flex-wrap: wrap;
+    }
+
+    .logo img {
+      height:75px;
+      width: auto;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      color: rgb(0, 0, 0);
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #f30000;
+    }
+
+    .search-box {
+      display: flex;
+      justify-content: flex-end;
+      align-items: baseline;
+      gap: 5px;
+    }
+
+    .search-box input {
+      width: 150px;
+      max-width: 70vh;
+      height: 30px;
+      background: rgb(245, 245, 245);
+      border: 2px solid rgb(0, 0, 0);
+      padding: 6px 10px;
+      border-radius: 4px;
+      transition: 0.3s;
+    }
+
+    .search-box input:hover{
+      background: linear-gradient(90deg, white, rgb(255, 0, 0));
+      color: rgb(0, 0, 0);
+    }
+
+    .search-box button {
+      padding: 6px 10px;
+      border: none;
+      background:rgb(0, 0, 0);
+      font-weight: bold;
+      color: #ff7b00;
+      border-radius:0 5px 5px 0;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .search-box button:hover {
+      background: linear-gradient(90deg, white, rgb(248, 6, 6));
+      color: rgb(0, 0, 0);
+    }
+
+    /* Contact Section */
+    #contact {
+      flex: 1;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    #contact h2 {
+      display: inline-block;
+      padding: 10px 25px;
+      box-shadow: 0 0 10px rgba(255, 136, 0, 0.5);
+      background: white;
+      border: 1px solid red;
+      border-radius: 8px;
+      color: #ffae00;
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+      text-shadow: 2px 2px 6px #000;
+    }
+
+    .contact-text {
+      color: #fff;
+      margin-bottom: 25px;
+      font-size: 1.1rem;
+    }
+
+    .contact-form {
+      max-width: 500px;
+      margin: 0 auto;
+      background: rgba(0, 0, 0, 0.85);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(255, 165, 0, 0.4);
+      transition: 0.3s;
+      position: relative;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .input-group label {
+      display: block;
+      text-align: left;
+      color: #ffb84d;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+
+    .input-group input,
+    .input-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid orange;
+      border-radius: 8px;
+      background: #111;
+      color: #fff;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .input-group input:hover,
+    .input-group textarea:hover,
+    .input-group input:focus,
+    .input-group textarea:focus {
+      transform: translateY(-4px);
+      box-shadow: 0 0 15px rgba(255, 2, 2, 0.6);
+      border-color: #ff0000;
+      outline: none;
+    }
+
+    /* Submit Button */
+    .submit-btn {
+      display: inline-block;
+      background: orange;
+      color: black;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      background: #ff1e00;
+      transform: scale(1.05);
+      box-shadow: 0 0 10px rgba(255,0,0,0.6);
+    }
+
+    /* Popup */
+    #popup-toggle {
+      display: none;
+    }
+
+    .popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    #popup-toggle:checked ~ .popup {
+      display: flex;
+    }
+
+    .popup-content {
+      background: #111;
+      padding: 25px 35px;
+      border-radius: 15px;
+      text-align: center;
+      color: #fff;
+      border: 2px solid #ffae00;
+      box-shadow: 0 0 20px rgba(255,165,0,0.6);
+    }
+
+    .popup-buttons {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .yes-btn, .no-btn {
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      transition: 0.3s;
+    }
+
+    .yes-btn {
+      background: rgb(30, 255, 0);
+      color: #fff;
+    }
+
+    .no-btn {
+      background: red;
+      color: #fff;
+    }
+
+    .yes-btn:hover {
+      background: darkgreen;
+    }
+
+    .no-btn:hover {
+      background: darkred;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #ff7b00;
+      padding: 20px 0;
+      color: #000000;
+      text-align: center;
+      box-shadow: 0 -4px 8px rgba(0,0,0,0.3);
+    }
+
+    .footer-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: #000000;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: #ff0000;
+    }
+
+    .footer-info p {
+      margin: 3px 0;
+    }
+
+    .footer-info a {
+      color: #000000;
+      text-decoration: underline;
+    }
+
+    .footer-credit {
+      font-weight: bold;
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(0, 0, 0, 0.4);
+      padding-top: 8px;
+    }
+
+    /* Responsive for mobile */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .search-box {
+        width: 100%;
+        justify-content: center;
+        margin-top: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <img src="pngegg.png" alt="Logo">
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <div class="search-box">
+      <input type="text" placeholder="Search...">
+      <button>Search</button>
+    </div>
+  </nav>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <form action="#" method="post" class="contact-form">
+      <div class="input-group">
+        <label for="name">Username:</label>
+        <input type="text" id="name" name="name" placeholder="Enter your username" required>
+      </div>
+
+      <div class="input-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+      </div>
+      
+      <div class="input-group">
+        <label for="phone">Phone:</label>
+        <input type="phone" id="phone" name="phone" placeholder="Enter your number" required>
+      </div>
+
+      <div class="input-group">
+        <label for="message">Message:</label>
+        <textarea id="message" name="message" rows="5" placeholder="Write Your Message Here..." required></textarea>
+      </div>
+
+      <!-- Popup Trigger -->
+      <input type="checkbox" id="popup-toggle">
+      <label for="popup-toggle" class="submit-btn">SUBMIT</label>
+      <!-- Popup -->
+      <div class="popup">
+        <div class="popup-content">
+          <h3>Are you sure to submit comment?</h3>
+          <div class="popup-buttons">
+            <label for="popup-toggle" class="no-btn">No</label>
+            <button type="submit" class="yes-btn">Yes</button>
+          </div>
+        </div>
+      </div>
+
+    </form>
+  </section>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="gallery.html">Gallery</a>
+      </div>
+
+      <div class="footer-info">
+        <p>Email: <a href="mailto:narutofan@konoha.com">mohammadhossain6x9@gmail.com</a></p>
+        <p>Phone: <a href="tel:+880123456789">01784829135</a></p>
+      </div>
+    </div>
+
+    <p class="footer-credit">© 2025 Mohammad Sultan Hossain. All Rights Reserved.</p>
+  </footer>
+</body>
+</html>
